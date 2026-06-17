@@ -1,92 +1,112 @@
-[Facebook Page Posts](https://apify.com/monumental_world/facebook-page-posts?fpr=data)
+[Facebook Page Posts](https://apify.com/data-slayer/facebook-page-posts?fpr=data)
 
-"# Facebook Page Posts Export to Excel (cookieless / no login needed)
+Extract Facebook page posts without authentication or cookies. This scraper accesses public Facebook data through a cookieless architecture, eliminating the need for personal accounts, login credentials, or session management.
 
-## Need to download Facebook data to Excel? This tool helps you export posts and engagement metrics without logging in
+## Key Features
 
-If you're a social media content creator, agency owner, or business manager, you know how valuable Facebook data can be. This tool is designed specifically for agencies and business owners who need to quickly extract Facebook page posts and their performance metrics—without dealing with complicated APIs or login requirements.
+🔒 **Cookieless / No Login Required** - Access public Facebook posts without authentication, cookies, or personal accounts. No risk of account bans or session expiration.
 
-Whether you're tracking competitor content, analyzing what posts perform best, or preparing reports for clients, this scraper gets you the data you need in a format you can actually use: Excel, CSV, or XML.
+📈 **Scalable Architecture** - Extract posts from multiple Facebook pages efficiently with built-in rate limiting and error handling for reliable large-scale data collection.
 
-## Step-by-Step Guide
+✅ **Rich Engagement Data** - Capture complete post metrics including reactions breakdown (like, love, care, haha, wow, sad, angry), comments count, reshare count, timestamps, and full author profiles.
 
-Getting your Facebook page data is incredibly simple. Here's how:
+⚡ **Fast & Reliable** - Optimized extraction engine delivers consistent results with automatic retry logic and robust error handling for uninterrupted data collection.
 
-**Step 1: Enter the Facebook Page ID**
+📊 **Export-Ready Formats** - Download your data instantly in JSON, CSV, or Excel formats, ready for analysis in your favorite tools or direct integration into your workflow.
 
-Find the Page ID of the Facebook page you want to analyze. This is usually a string of numbers (like 61553294532484) that identifies the page. You can find this in the page's URL or by using Facebook's page transparency tools.
+## Use Cases
 
-**Step 2: Click ""Start"" (No login required)**
+**Social Media Managers**: Track engagement patterns across competitor pages to identify optimal posting times, content formats that drive reactions, and trending topics within your niche.
 
-That's it! The tool will begin collecting posts and engagement data from the page. You don't need to log into Facebook, provide credentials, or worry about cookies. The scraper works completely independently.
+**Content Strategists**: Analyze viral post characteristics including message length, media types, and reaction distributions to refine your content calendar and maximize audience engagement.
 
-**Step 3: Download your data as Excel, CSV, or XML**
+**Marketing Analysts**: Build comprehensive engagement datasets across multiple brand pages to benchmark performance, identify content gaps, and generate data-driven recommendations for cross-platform campaigns.
 
-Once the extraction is complete, download your file in your preferred format. Open it in Excel, Google Sheets, or any spreadsheet program to start analyzing your data immediately.
+## Inputs
 
-## What columns will I get?
+| Field | Type | Description |
+| --- | --- | --- |
+| pageId | String | The unique Facebook Page ID of the target page. Find this in the page URL (e.g., 61553294532484). |
 
-Your download will include the following columns:
+## Outputs
 
-- **Page URL** - The full Facebook page link
-- **Page Name** - The official name of the Facebook page
-- **Page Likes Count** - Total number of likes the page has
-- **Page Followers Count** - Total number of followers
-- **Post ID** - Unique identifier for each post
-- **Post Text** - The full text content of the post
-- **Post Created Date** - When the post was published
-- **Post Engagement Count** - Total engagement (reactions + comments + shares)
-- **Post Shares Count** - Number of times the post was shared
-- **Post Reactions Count** - Total reactions (likes, loves, etc.)
-- **Post Comments Count** - Number of comments on the post
-- **Post Reach** - How many people saw the post
+**Available Formats**: JSON, CSV, Excel
 
-## How to use this data
+**Extracted Fields**:
 
-Here are three simple ways social media content creators can put this data to work:
+- `post_id` - Unique identifier for the post
+- `type` - Post type classification
+- `url` - Direct link to the Facebook post
+- `message` - Full text content of the post
+- `timestamp` - Unix timestamp of post publication
+- `comments_count` - Total number of comments
+- `reactions_count` - Total reactions across all types
+- `reshare_count` - Number of times the post was shared
+- `reactions` - Detailed breakdown (like, love, care, haha, wow, sad, angry)
+- `author` - Complete author profile (id, name, url, profile_picture_url)
+- `image` - Attached image URL (if present)
+- `video` - Video metadata (if present)
+- `video_thumbnail` - Video preview image
+- `external_url` - Linked external content
+- `attached_post` - Shared post data
 
-**1. Identify your best-performing content types**
+## How to Use
 
-Sort your posts by engagement count or reach to see which topics, formats, or posting times generate the most interaction. Use these insights to create more of what your audience loves.
+**Step 1**: Enter the target Facebook Page ID in the `pageId` field. You can find this ID in the page's URL or by viewing the page source.
 
-**2. Track viral content trends across competitors**
+**Step 2**: Configure any additional parameters based on your data collection needs.
 
-Export posts from multiple pages in your industry and compare engagement metrics. Spot trending topics early and adapt your content strategy to stay relevant and competitive.
+**Step 3**: Run the scraper and download your results in JSON, CSV, or Excel format. Data is available immediately upon completion.
 
-**3. Build comprehensive monthly reports**
+## Sample Output
 
-Create professional client reports by importing the data into Excel or Google Sheets. Add charts showing engagement trends, top posts, and growth metrics—all backed by real data instead of screenshots.
+```
+{
+  "post_id": "987654321098765",
+  "type": "post",
+  "url": "https://www.facebook.com/permalink.php?story_fbid=pfbid0XyZ123&id=987654321",
+  "message": "Excited to announce our new product launch! Check out the features that will transform your workflow.",
+  "timestamp": 1702915200,
+  "comments_count": 127,
+  "reactions_count": 1543,
+  "reshare_count": 89,
+  "reactions": {
+    "angry": 3,
+    "care": 45,
+    "haha": 12,
+    "like": 982,
+    "love": 487,
+    "sad": 1,
+    "wow": 13
+  },
+  "author": {
+    "id": "987654321",
+    "name": "Tech Innovations Co",
+    "url": "https://www.facebook.com/techinnovationsco",
+    "profile_picture_url": "https://scontent.xx.fbcdn.net/v/t39.30808-1/profile_pic.jpg"
+  },
+  "image": "https://scontent.xx.fbcdn.net/v/t39.30808-6/product_image.jpg",
+  "video": null,
+  "external_url": "https://www.example.com/product-launch"
+}
+```
 
-## Input Settings
+## 🧩 Other Facebook Actors by Data Slayer
 
-**Page ID**
+| Actor | What it does | Link |
+| --- | --- | --- |
+| Facebook Group Posts Scraper | Extract posts from any public Facebook group | [Try it](https://apify.com/data-slayer/facebook-group-posts) |
+| Facebook Page Details Scraper | Get full page profiles — followers, contact info, ratings | [Try it](https://apify.com/data-slayer/facebook-page-details) |
+| Facebook Reviews Scraper | Extract customer reviews from any Facebook page | [Try it](https://apify.com/data-slayer/facebook-page-reviews) |
+| Facebook Page Search Scraper | Search and discover Facebook pages by keyword | [Try it](https://apify.com/data-slayer/facebook-search-pages) |
+| Facebook People Search Scraper | Search and find Facebook profiles by keyword | [Try it](https://apify.com/data-slayer/facebook-search-people) |
+| Facebook Events Scraper | Discover Facebook events by keyword search | [Try it](https://apify.com/data-slayer/facebook-search-events) |
+| Facebook Marketplace Listing Scraper | Extract detailed listing data from Facebook Marketplace | [Try it](https://apify.com/data-slayer/facebook-marketplace-details) |
 
-This is the unique identifier for the Facebook page you want to scrape. It's a string of numbers (for example: 61553294532484) that tells the tool exactly which page to extract posts from.
+## 💬 Feedback and Support
 
-You can find a page's ID by looking at the page's URL, checking the page's ""About"" section, or using Facebook's transparency tools. Simply paste this number into the tool and you're ready to go.
+We actively maintain this actor and ship improvements based on user feedback. If you run into any issues or have ideas for new features:
 
-## Frequently Asked Questions
-
-**Q: Do I need a Facebook account to use this tool?**
-
-No! This tool works without requiring you to log in or provide any Facebook credentials. It's completely cookieless and doesn't need authentication.
-
-**Q: Can I open this in Google Sheets?**
-
-Yes! Simply download the CSV format and upload it to Google Sheets. You can also open CSV files directly in Excel, Numbers, or any other spreadsheet application.
-
-**Q: How recent are the posts I'll get?**
-
-The tool fetches the most recent posts from the page. The exact number depends on your settings and the page's posting frequency.
-
-**Q: Is this data updated in real-time?**
-
-The data reflects the metrics at the time you run the extraction. For the most current numbers, simply run the tool again.
-
-**Q: Can I export data from private or restricted pages?**
-
-The tool can only access publicly available information. If a page or post is restricted, private, or requires special permissions, it won't be included in the export.
-
----
-
-*This web scraper is a powerful web scraping tool designed to extract data from web pages and scrape website data efficiently. Perfect as a blog post scraper, social media post scraper, and lead generation scraper for businesses of all sizes.*"
+- Create an issue on the Actor's **Issues tab** in Apify Console
+- Rate the actor if it helped you — it helps others find it too
+We typically respond within 24 hours.
